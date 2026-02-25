@@ -58,6 +58,8 @@ loadMore.addEventListener('click', () => {
     Render();
 });
 
+resultsOf.textContent = query;
+
 async function Render() {
     const url = SearchUrl({ query, type, page: currentPage });
     const response = await fetch(url);
