@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Post</title>
+    </head>
+    <body>
+        <header>
+            <a href="home.html">Watch <span>Rank </span></a>
+        </header>
+
+        <div class="post-info">
+            <div id="posterSerie"><!-- imagem da serie  --></div>
+            <div class="info-text">
+                <h1 id="titleSerie">
+                    <!-- titulo da serie  -->
+                </h1>
+                <span id="genres"></span>
+                <p id="ratingSerie"></p>
+                <p id="overviewSerie"></p>
+                <p id="releaseDateSerie"></p>
+            </div>
+        </div>
+        <div id="seasons-container"></div>
+        <dialog>
+            <div class="modal-header">
+                <h3 class="modal-title"></h3>
+                <button class="close-ep">✕</button>
+            </div>
+            <img class="modal-img" />
+            <span class="modal-rating"></span>
+            <p class="modal-overview"></p>
+        </dialog>
+        <footer>feito por Ygor</footer>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script type="module" src="assets/js/post.js"></script>
+    </body>
+</html>
