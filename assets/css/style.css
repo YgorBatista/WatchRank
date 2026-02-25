@@ -215,7 +215,7 @@ h2 span {
 }
 #popular-movies img,
 #popular-series img {
-    height: auto;
+    height: 287px;
     transition: all ease-in-out 150ms;
     width: 100%;
     border-radius: 20px;
@@ -695,7 +695,7 @@ footer {
     }
     #popular-movies img,
     #popular-series img {
-        height: auto;
+        height: 212px;
         transition: all ease-in-out 150ms;
         width: 100%;
         border-radius: 10px;
