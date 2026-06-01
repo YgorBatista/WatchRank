@@ -12,44 +12,39 @@ if (closeEp) closeEp.type = 'button';
 // o init modal funciona para adicionar apenas uma vez os event listeners
 function initModal() {
     if (!epModal || !closeEp) return;
-    // se o modal ja foi iniciado, nao adiciona os events
-    if (modalInitialized) return;
-    modalInitialized = true;
 
+    modalInitialized ? true : false;
+
+    // fecha o modal caso o click seja fora do conteudo
     epModal.addEventListener('click', e => {
         if (e.target === epModal) {
             epModal.close();
         }
     });
 
+    // fecha o modal caso o click seja no botao de fechar
     closeEp.addEventListener('click', () => {
         epModal.close();
     });
 
+    // por padrao o dialog nao tem scroll, entao quando ele for fechado, o scroll volta
     epModal.addEventListener('close', () => {
         document.body.style.overflow = '';
     });
 }
-// ABRIR MODAL
+// ABRE MODAL e exibe os dados referentes ao ep
 export function openModal(ep) {
     if (!epModal) return;
+
     initModal();
-    // TITLE
+
     title.textContent = ep.name;
-    // SINPOSE
     overview.textContent = ep.overview || 'sinpose nao disponivel.';
-    //AVALIACAO
     rating.textContent = Number(ep.vote_average).toFixed(1);
-    // IMAGEM DO EP
     img.src = ep.still_path ? `https://image.tmdb.org/t/p/w500${ep.still_path}` : '';
 
     epModal.showModal();
     document.body.style.overflow = 'hidden';
 
     gsap.fromTo(epModal, { opacity: 0 }, { opacity: 1, duration: 0.3, delay: 0.25, ease: 'power2.out' });
-}
-// FECHAR MODAL
-export function closeModal() {
-    epModal.close();
-    document.body.style.overflow = '';
 }

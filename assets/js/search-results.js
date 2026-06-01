@@ -11,24 +11,30 @@ const search = document.querySelector('input');
 const searchBtn = document.querySelector('#search-btn');
 const filterBtn = document.querySelectorAll('.filter-btn');
 
+// pegar parametros da URL
 const params = new URLSearchParams(window.location.search);
+// pegar a busca
 let query = params.get('query');
 
-//  Usa o type da URL (ou 'multi' como padrão)
+//  pega o type, se nao tiver, coloca multi
 let type = params.get('type') || 'multi';
 let currentFilter = type;
 
+// page inicial
 let currentPage = 1;
 
-if (!query) {
-    resultsEl.textContent = 'Nenhuma busca informada.';
-}
+// Se não houver resultados
+!query ? resultsEl.textContent : 'Nenhuma busca informada.';
 
 //  Preenche o input com a busca atual e ativa filtros
 if (search && query) {
     search.value = query;
 }
 filterSection();
+
+//
+//                    // executar a busca baseado na query
+//
 
 //  CLICK DO SEARCH
 searchBtn.addEventListener('click', () => {
@@ -57,14 +63,15 @@ loadMore.addEventListener('click', () => {
     currentPage++;
     Render();
 });
-
+//  EXIBIR A BUSCA NA TELA
 resultsOf.textContent = query;
 
+// exibe o resultado da busca
 async function Render() {
     const url = SearchUrl({ query, type, page: currentPage });
+
     const response = await fetch(url);
     const data = await response.json();
-
     const resultsItemPerPage = data.results;
 
     // Esconde o botão se não houver mais resultados
@@ -86,7 +93,7 @@ async function Render() {
     // animação para os cards
     gsap.from(newCards, { opacity: 0, y: 40, scale: 0.95, duration: 0.6, stagger: 0.08, ease: 'back.out(1.7)' });
 }
-// Cria os cards dos resultados, com link para a página do filme ou série
+// Cria os cards dos resultados
 function createCard(item) {
     const mediaType = item.media_type || type;
 
